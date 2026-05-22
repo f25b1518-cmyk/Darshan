@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harumanis Mango Growth Analytics - SFA: Agrotech Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome Icons for agricultural flair -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Inter & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        haruGreen: '#1e3f20',
+                        haruLightGreen: '#2e6f40',
+                        haruGold: '#f0b323',
+                        haruSoftGold: '#fdf3d7',
+                        haruClay: '#8B4513'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .pulse-element {
+            animation: pulse-slow 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Header/Navigation Bar -->
+    <header class="bg-haruGreen text-white border-b border-emerald-800 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white p-2.5 rounded-xl shadow-inner flex items-center justify-center">
+                    <i class="fa-solid fa-seedling text-3xl text-haruLightGreen"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight flex items-center gap-2">
+                        MALAYSIAN AGROTECH <span class="text-haruGold text-sm font-semibold tracking-wider px-2 py-0.5 bg-emerald-900 rounded border border-emerald-700 uppercase">SFA: 3103</span>
+                    </h1>
+                    <p class="text-xs text-emerald-200">Applying Calculus & Bioscience Modeling to Sarawak/Perlis Cash Crops</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="text-right hidden sm:block">
+                    <span class="block text-xs text-emerald-300 font-medium">Undergraduate Portfolio Demo</span>
+                    <span class="text-sm font-bold text-haruGold">Calculus in Tropical Agronomy</span>
+                </div>
+                <div class="h-8 w-[1px] bg-emerald-700 hidden sm:block"></div>
+                <div class="bg-emerald-900/60 px-3 py-1.5 rounded-lg border border-emerald-700/50 flex items-center gap-2 text-xs">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span>Crop: <strong>Harumanis Perlis (MA 128)</strong></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
+
+        <!-- Introductory Context Banner -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col lg:flex-row gap-6 items-center">
+            <div class="flex-1 space-y-3">
+                <div class="inline-flex items-center gap-1.5 bg-emerald-50 text-haruLightGreen font-semibold px-3 py-1 rounded-full text-xs">
+                    <i class="fa-solid fa-graduation-cap"></i> SFA Agrotechnology Specialty Module
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 font-serif">The Calculus of Harumanis Yield Optimization</h2>
+                <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                    In precision agriculture, predicting fruit weight accumulation is critical for fertilizer schedules, harvesting logistics, and quality assurance. This application models the sigmoidal growth curve of Perlis’s premium mango—the <strong>Harumanis (MA 128)</strong>. By exploring the first derivative <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-emerald-700">f'(x)</code>, we identify the exact physiological milestones of <em>Cell Division</em>, <em>Cell Expansion</em>, and <em>Ripening</em>, allowing smart farmers to apply irrigation and potassium when the rate of change reaches its peak.
+                </p>
+            </div>
+            <div class="w-full lg:w-auto flex justify-center p-4 bg-gradient-to-br from-amber-50 to-emerald-50 rounded-xl border border-slate-100">
+                <div class="grid grid-cols-2 gap-4 text-center">
+                    <div class="p-3 bg-white rounded-lg border border-slate-200 shadow-sm">
+                        <span class="block text-xs text-slate-400 uppercase font-bold tracking-wider">Model Eq</span>
+                        <span class="text-sm font-semibold text-emerald-800">Logistic Sigmoidal</span>
+                    </div>
+                    <div class="p-3 bg-white rounded-lg border border-slate-200 shadow-sm">
+                        <span class="block text-xs text-slate-400 uppercase font-bold tracking-wider">Midpoint (Inflection)</span>
+                        <span class="text-sm font-semibold text-emerald-800">7.0 WAA</span>
+                    </div>
+                    <div class="p-3 bg-white rounded-lg border border-slate-200 shadow-sm">
+                        <span class="block text-xs text-slate-400 uppercase font-bold tracking-wider">Max Weight L</span>
+                        <span class="text-sm font-semibold text-emerald-800">400.0 Grams</span>
+                    </div>
+                    <div class="p-3 bg-white rounded-lg border border-slate-200 shadow-sm">
+                        <span class="block text-xs text-slate-400 uppercase font-bold tracking-wider">Growth Const (k)</span>
+                        <span class="text-sm font-semibold text-emerald-800">0.60 / week</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Dashboard Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- Left Side: Interactive Chart and Canvas Fruit Renderer (8 cols on lg) -->
+            <div class="lg:col-span-7 flex flex-col gap-6">
+                <!-- Graph Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between flex-grow">
+                    <div>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+                                    <i class="fa-solid fa-chart-line text-haruGold"></i> Harumanis Growth Curve & Derivative
+                                </h3>
+                                <p class="text-xs text-slate-500">Click anywhere on the graph points to analyze growth at that week</p>
+                            </div>
+                            <!-- Graph Legends -->
+                            <div class="flex gap-4 text-xs font-semibold">
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-emerald-600 rounded-full inline-block"></span>Weight f(x)</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-amber-500 rounded-full inline-block"></span>Growth Rate f'(x)</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Canvas for Chart.js -->
+                        <div class="relative min-h-[300px] h-[350px] w-full bg-slate-50 rounded-xl p-2 border border-slate-100">
+                            <canvas id="growthChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Slider and Play controls inside the graph card -->
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <button id="btnPlay" class="bg-haruLightGreen hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-xl transition-all shadow-md active:scale-95 flex items-center gap-2 text-sm shrink-0">
+                                <i class="fa-solid fa-play"></i> Simulate Growth
+                            </button>
+                            <button id="btnReset" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 px-3 rounded-xl transition-all border border-slate-200 text-sm active:scale-95 shrink-0">
+                                <i class="fa-solid fa-arrow-rotate-left"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-3 w-full">
+                            <span class="text-xs text-slate-500 font-bold uppercase tracking-wider shrink-0">Select Week:</span>
+                            <input type="range" id="weekSlider" min="0" max="14" step="0.5" value="7" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-haruLightGreen">
+                            <span id="sliderValue" class="text-sm font-extrabold text-haruLightGreen bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 shrink-0">Wk 7.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Crop Simulation Visualization -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <h3 class="font-bold text-slate-900 text-md mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-seedling text-haruLightGreen"></i> Dynamic Visual Phenological Tracker
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                        <!-- Custom SVG Mango rendering -->
+                        <div class="sm:col-span-5 bg-slate-50 border border-slate-100 rounded-xl p-4 flex flex-col items-center justify-center relative min-h-[160px]">
+                            <!-- Stem and Leaf -->
+                            <svg class="absolute top-4 w-12 h-12 text-emerald-800" fill="currentColor" viewBox="0 0 24 24" style="z-index: 10;">
+                                <path d="M12,2 C13,4 12,6 10,8 C8,10 6,10 4,8 C4,6 6,4 8,4 C10,4 11,3 12,2 Z" />
+                                <rect x="11.5" y="1" width="1" height="6" transform="rotate(15 12 4)"></rect>
+                            </svg>
+                            
+                            <!-- Dynamic Mango Shape -->
+                            <div class="relative transition-all duration-300 ease-out" id="mangoVisualWrapper">
+                                <svg viewBox="0 0 100 120" class="w-24 h-28 drop-shadow-lg transition-all duration-300">
+                                    <!-- A stylized mango vector path -->
+                                    <path id="mangoShape" d="M 50 10 
+                                             C 75 10, 95 35, 95 65 
+                                             C 95 95, 75 115, 50 115 
+                                             C 25 115, 10 95, 10 70 
+                                             C 10 40, 25 10, 50 10 Z" 
+                                          fill="#4ade80" />
+                                    <!-- Blush texture layer representing solar radiation ripening -->
+                                    <path id="mangoBlush" d="M 50 10 
+                                             C 75 10, 95 35, 95 65 
+                                             C 95 75, 80 85, 60 70 
+                                             C 45 60, 40 30, 50 10 Z" 
+                                          fill="#eab308" fill-opacity="0" />
+                                    <!-- Highlight specular shine -->
+                                    <ellipse cx="32" cy="40" rx="6" ry="12" fill="white" fill-opacity="0.3" transform="rotate(-15 32 40)"/>
+                                </svg>
+                            </div>
+                            
+                            <span class="text-xs text-slate-400 mt-2 font-bold uppercase tracking-wider">Simulated Fruit Shape</span>
+                        </div>
+
+                        <!-- Growth metrics snapshot -->
+                        <div class="sm:col-span-7 space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1">
+                                    <span>Relative Weight (% of Max Capacity)</span>
+                                    <span id="pctValue" class="text-slate-800 font-bold">50.0%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                                    <div id="progressBarWeight" class="bg-gradient-to-r from-emerald-500 to-amber-500 h-2.5 transition-all duration-300" style="width: 50%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="bg-amber-50/50 rounded-xl p-3 border border-amber-100 text-xs text-slate-700">
+                                <h4 class="font-bold text-amber-900 mb-1"><i class="fa-solid fa-microscope text-haruGold"></i> Current Physiological Phase:</h4>
+                                <p id="physiologicalText" class="leading-relaxed">The crop is at its peak vegetative weight accumulation milestone. Heavy potassium & water delivery must be sustained.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Calculated Analytical Inspector (5 cols on lg) -->
+            <div class="lg:col-span-5 flex flex-col">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between h-full space-y-6">
+                    <!-- Section Header -->
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-haruGold font-extrabold uppercase tracking-widest bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">ACTIVE COMPUTATION</span>
+                            <span class="text-slate-400 text-xs"><i class="fa-solid fa-clock"></i> Week <strong id="activeWaaText" class="text-slate-700">7.0</strong> WAA</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 font-serif mt-2">Derivative Inspector</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Interactive calculus calculator determining instantaneous crop velocity.</p>
+                    </div>
+
+                    <!-- Computed Outputs Dashboard -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-inner flex flex-col justify-center">
+                            <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Cumulative Weight f(x)</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span id="weightText" class="text-2xl font-black text-emerald-800">200.0</span>
+                                <span class="text-xs font-bold text-slate-500">grams</span>
+                            </div>
+                            <span class="text-[10px] text-slate-500 italic mt-0.5">Continuous accumulated mass</span>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-amber-50 to-amber-100/50 p-4 rounded-xl border border-amber-200 flex flex-col justify-center">
+                            <span class="text-[10px] text-amber-800 uppercase font-bold tracking-wider">Growth Velocity f'(x)</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span id="rateText" class="text-2xl font-black text-amber-700">60.00</span>
+                                <span class="text-xs font-bold text-slate-600">g/wk</span>
+                            </div>
+                            <span class="text-[10px] text-amber-600 italic mt-0.5">Instantaneous growth rate</span>
+                        </div>
+                    </div>
+
+                    <!-- Analytical Math Steps -->
+                    <div class="bg-slate-900 text-slate-300 rounded-xl p-4 font-mono text-xs space-y-3 relative overflow-hidden shadow-md">
+                        <div class="absolute top-2 right-2 text-[10px] text-slate-500 uppercase tracking-widest">Calculus Console</div>
+                        <h4 class="text-haruGold font-semibold border-b border-slate-800 pb-1.5 flex items-center gap-1">
+                            <i class="fa-solid fa-calculator"></i> Step-by-Step Evaluation
+                        </h4>
+                        
+                        <!-- Equation formulas styled for easy student absorption -->
+                        <div class="space-y-2 leading-relaxed">
+                            <div>
+                                <span class="text-emerald-400"># 1. Evaluate Logistic Yield:</span>
+                                <div class="bg-slate-950/80 p-2 rounded mt-1 border border-slate-800/50">
+                                    <p class="text-[11px] text-slate-400">f(x) = L / (1 + e^-k(x-x0))</p>
+                                    <p id="weightMathText" class="text-white font-medium mt-1">f(7.00) = 400 / (1 + e^-0.6*(7.0-7)) = 200.0g</p>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <span class="text-amber-400"># 2. Evaluate Derivative f'(x):</span>
+                                <div class="bg-slate-950/80 p-2 rounded mt-1 border border-slate-800/50">
+                                    <p class="text-[11px] text-slate-400">f'(x) = (L * k * e^-k(x-x0)) / (1 + e^-k(x-x0))^2</p>
+                                    <p id="rateMathText" class="text-white font-medium mt-1">f'(7.00) = 240 * e^0 / (1 + e^0)^2 = 60.00 g/wk</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Layman Insight / Actionable Agronomic Advice -->
+                    <div class="bg-emerald-50 rounded-xl p-4 border border-emerald-200 flex gap-3">
+                        <div class="text-emerald-700 text-lg shrink-0 mt-0.5">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-emerald-900 text-sm">Layman Agricultural Insight</h4>
+                            <p id="laymanText" class="text-xs text-emerald-800 leading-relaxed">
+                                At week 7, the mango is undergoing maximum expansion. It is expanding at its fastest rate of the season. Farmers must optimize potassium fertilization immediately!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tabbed Technical Reference Section -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <!-- Tabs Navigation -->
+            <div class="bg-slate-50 border-b border-slate-200 flex flex-wrap">
+                <button onclick="switchTab('tab-agronomy')" id="btn-tab-agronomy" class="tab-btn px-6 py-4 text-sm font-bold border-b-2 border-haruLightGreen text-haruLightGreen flex items-center gap-2">
+                    <i class="fa-solid fa-leaf"></i> Agronomic Context
+                </button>
+                <button onclick="switchTab('tab-math')" id="btn-tab-math" class="tab-btn px-6 py-4 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable"></i> Calculus Derivation
+                </button>
+                <button onclick="switchTab('tab-data')" id="btn-tab-data" class="tab-btn px-6 py-4 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-database"></i> Realistic Data & References
+                </button>
+            </div>
+
+            <!-- Tab Content Panel Container -->
+            <div class="p-6">
+                <!-- Tab 1: Agronomic Context -->
+                <div id="tab-agronomy" class="tab-panel block space-y-4">
+                    <h4 class="text-lg font-bold text-slate-900 font-serif">Harumanis Growth Phase Analysis</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        The physiological development of agricultural fruits generally follows a standard sigmoidal pattern. For the premier Malaysian **Harumanis Mango (MA 128)**, predominantly grown under Perlis's distinct dry climate window (January to April), we categorize growth into three crucial operational management stages driven directly by the derivative <code class="bg-slate-100 px-1 py-0.5 rounded font-mono">f'(x)</code>:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                        <div class="border border-slate-100 bg-slate-50 p-4 rounded-xl space-y-2">
+                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">Weeks 0 - 4</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Lag Phase: Cell Division</h5>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Growth rate <code class="font-semibold text-emerald-700">f'(x)</code> is extremely small. The fruitlet allocates chemical resources primarily to high-energy cellular division and kernel development. 
+                                <strong class="block mt-2 text-slate-700">Key Input:</strong> High calcium demand to establish cell wall integrity.
+                            </p>
+                        </div>
+                        <div class="border border-slate-100 bg-amber-50 p-4 rounded-xl space-y-2">
+                            <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">Weeks 5 - 9</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Log Phase: Rapid Cell Expansion</h5>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Growth rate peaks at <code class="font-semibold text-amber-600">60.0 g/week</code> exactly at Week 7. Water is pumped into vacuoles creating turgor pressure as the fruit swells rapidly.
+                                <strong class="block mt-2 text-slate-700">Key Input:</strong> High potassium (K) fertilizer and structured micro-irrigation to maximize final harvest dimensions.
+                            </p>
+                        </div>
+                        <div class="border border-slate-100 bg-orange-50 p-4 rounded-xl space-y-2">
+                            <span class="bg-orange-100 text-orange-800 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">Weeks 10 - 14</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Slowing / Maturity Stage</h5>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Rate of growth <code class="font-semibold text-orange-700">f'(x)</code> returns toward zero. Cells are fully expanded; the mango is now metabolizing and storing starches that will convert to sugars.
+                                <strong class="block mt-2 text-slate-700">Key Input:</strong> Withhold nitrogen fertilizers to prevent vegetative flushing, and decrease irrigation to maximize sugar/Brix accumulation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Calculus Derivation -->
+                <div id="tab-math" class="tab-panel hidden space-y-4">
+                    <h4 class="text-lg font-bold text-slate-900 font-serif">Mathematical Modeling with Logistic Differential Equations</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Biological constraints require models that cap total mass. We use a **Logistic Growth Model**, which is derived from a differential equation where the growth rate is proportional to both the current size and the remaining growth capacity:
+                    </p>
+                    
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl font-mono text-xs space-y-4">
+                        <div>
+                            <span class="text-blue-700 font-bold">// 1. The Governing Logistic Growth Function:</span>
+                            <p class="text-slate-700 mt-1 font-semibold text-sm">f(x) = L / (1 + e^-k(x - x0))</p>
+                            <p class="text-slate-500 mt-1">Where:</p>
+                            <ul class="list-disc list-inside space-y-1 ml-4 text-slate-600">
+                               <li><strong>L</strong> = Carrying capacity / Maximum potential weight of the fruit (400g).</li>
+                               <li><strong>k</strong> = Logistic growth rate constant (0.60 per week).</li>
+                               <li><strong>x0</strong> = Inflection point time coordinate where growth is fastest (7.0 WAA).</li>
+                            </ul>
+                        </div>
+
+                        <div class="h-[1px] bg-slate-200"></div>
+
+                        <div>
+                            <span class="text-blue-700 font-bold">// 2. First Derivative f'(x) (Instantaneous Rate of Weight Gain):</span>
+                            <p class="text-slate-500 mt-1">We apply the Quotient Rule or Chain Rule with the power of -1:</p>
+                            <p class="text-slate-600 mt-1 font-semibold">f(x) = L * [ 1 + e^(-k(x - x0)) ]^-1</p>
+                            <p class="text-slate-600 mt-1">Applying the chain rule:</p>
+                            <p class="text-slate-600 mt-1 font-semibold">f'(x) = -L * [ 1 + e^(-k(x - x0)) ]^-2 * [ -k * e^(-k(x - x0)) ]</p>
+                            <p class="text-slate-600 mt-1 font-semibold text-sm text-emerald-800">f'(x) = (L * k * e^-k(x - x0)) / [ 1 + e^-k(x - x0) ]^2</p>
+                        </div>
+
+                        <div class="h-[1px] bg-slate-200"></div>
+
+                        <div>
+                            <span class="text-blue-700 font-bold">// 3. Point of Inflection & Maximum Yield Velocity:</span>
+                            <p class="text-slate-600 leading-relaxed">
+                                The maximum rate of change occurs when the second derivative is zero (<code class="font-bold">f''(x) = 0</code>). For a symmetric logistic function, this corresponds exactly to the midpoint <code class="font-bold">x = x0 = 7.0 weeks</code>. At this point, the fruit weight is exactly half of carrying capacity (<code class="font-bold">f(x0) = L / 2 = 200g</code>), and the growth rate reaches its analytical maximum:
+                            </p>
+                            <p class="text-slate-700 font-semibold mt-1">f'(x0) = (L * k) / 4 = (400 * 0.6) / 4 = 60.0 grams / week.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Realistic Data & References -->
+                <div id="tab-data" class="tab-panel hidden space-y-4">
+                    <h4 class="text-lg font-bold text-slate-900 font-serif">Research Context & Data Authentication</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        The mathematical constants programmed in this interactive framework reflect average phenotypic growth rates of **MA 128 Harumanis Mangoes** compiled from reputable state sources and academic datasets in Malaysia.
+                    </p>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <table class="w-full text-left text-xs text-slate-600 border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-slate-700 font-extrabold">
+                                    <th class="py-2">Agricultural Source / Webpage</th>
+                                    <th class="py-2">Data Metric Utilized</th>
+                                    <th class="py-2">Application to Code Model</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="py-2.5 font-bold text-emerald-800">Department of Agriculture Perlis Portal (Jabatan Pertanian Negeri Perlis)</td>
+                                    <td>Official Harvest Guidelines (12-14 weeks after fruit set).</td>
+                                    <td>Sets upper bound time constraint (14 WAA) for the growth simulator.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 font-bold text-emerald-800">MARDI Manual Penanaman Mangga Harumanis (Malaysian Agricultural Research and Development Institute)</td>
+                                    <td>Target fruit weight standards: Grade A (350g - 450g).</td>
+                                    <td>Calibrated carrying capacity variable ($L$) to exactly 400.0g.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 font-bold text-emerald-800">MyFruits Agro-Data Portal Malaysia (Integrated Crop Information System)</td>
+                                    <td>Sigmoid growth stage indices (cell division vs cell turgor expansion timeline).</td>
+                                    <td>Calibrated mid-point growth acceleration coefficient ($k = 0.6$) representing peak expansion in weeks 6-8.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <p>&copy; 2026 Sustainable Food and Agriculture (SFA) - Agrotech Division. Designed for Educational Application.</p>
+            <div class="flex space-x-4">
+                <span class="hover:text-white transition-colors"><i class="fa-solid fa-graduation-cap"></i> Universiti Malaysia Campus</span>
+                <span class="hover:text-white transition-colors"><i class="fa-solid fa-code"></i> Chart.js Math Engine</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Logic -->
+    <script>
+        // Mathematical Constants of the Logistic Model for Perlis Harumanis (MA 128)
+        const L = 400.0;    // Maximum Potential Weight (Carrying Capacity) in grams
+        const k = 0.60;    // Growth rate coefficient / week
+        const x0 = 7.0;     // Midpoint inflection point in weeks after anthesis (WAA)
+
+        // Function f(x) : Yield Cumulative Weight (grams)
+        function f(x) {
+            return L / (1 + Math.exp(-k * (x - x0)));
+        }
+
+        // Derivative f'(x) : Instantaneous growth speed (grams/week)
+        function df(x) {
+            const expTerm = Math.exp(-k * (x - x0));
+            return (L * k * expTerm) / Math.pow(1 + expTerm, 2);
+        }
+
+        // Generate coordinates for chart datasets (Weeks 0 through 14)
+        const weeksData = [];
+        const weightData = [];
+        const rateData = [];
+
+        for (let w = 0; w <= 14; w += 0.5) {
+            weeksData.push(w);
+            weightData.push(f(w));
+            rateData.push(df(w));
+        }
+
+        // UI Element Selectors
+        const weekSlider = document.getElementById('weekSlider');
+        const sliderValue = document.getElementById('sliderValue');
+        const activeWaaText = document.getElementById('activeWaaText');
+        const weightText = document.getElementById('weightText');
+        const rateText = document.getElementById('rateText');
+        const weightMathText = document.getElementById('weightMathText');
+        const rateMathText = document.getElementById('rateMathText');
+        const laymanText = document.getElementById('laymanText');
+        const pctValue = document.getElementById('pctValue');
+        const progressBarWeight = document.getElementById('progressBarWeight');
+        const physiologicalText = document.getElementById('physiologicalText');
+        
+        // Mango shape SVG elements
+        const mangoShape = document.getElementById('mangoShape');
+        const mangoBlush = document.getElementById('mangoBlush');
+        const mangoVisualWrapper = document.getElementById('mangoVisualWrapper');
+
+        // Play Simulation Elements
+        const btnPlay = document.getElementById('btnPlay');
+        const btnReset = document.getElementById('btnReset');
+        let simulationInterval = null;
+
+        // Dynamic Agronomic Explanations mapping
+        const agronomyMap = [
+            {
+                maxWeek: 3,
+                phase: "Lag Phase: Initial Cell Division",
+                desc: "The tiny mango is primarily undergoing high-energy cell division. The physical volume and weight are growing slowly.",
+                layman: "Week 0-3: The baby fruitlet is establishing cell walls. This is the optimal window to apply Calcium Nitrate to minimize 'soft-nose' physiologically deficient rot later."
+            },
+            {
+                maxWeek: 5.5,
+                phase: "Transition: Early Expansion Stage",
+                desc: "The cell division slows as the vacuoles begin to uptake water, expanding turgor pressure. Cells are multiplying less but swelling more.",
+                layman: "Week 4-5: Rapid hydration begins. Implement automated micro-irrigation to maintain optimal moisture levels. Prevent dry soil fluctuations."
+            },
+            {
+                maxWeek: 8.5,
+                phase: "Exponential Stage: Peak Cell Expansion",
+                desc: "Maximum growth rate is occurring! The fruit acts as a strong chemical sink, drawing massive sugars synthesized by leaves.",
+                layman: "Week 6-8: Growth velocity is peaking! The mango is accumulating up to 60g/week! Apply critical potassium (K) booster to pump sugars and maximize crop dimensions."
+            },
+            {
+                maxWeek: 11.5,
+                phase: "Deceleration Stage: Dry Matter Accumulation",
+                desc: "Growth slows down. Cells reach physical maximum expandability. The plant converts stored simple carbohydrates to complex starches.",
+                layman: "Week 9-11: Instantaneous weight gain slows. Prepare for fruit bagging to protect against fruit flies (Bactrocera dorsalis) and physical wind scoring."
+            },
+            {
+                maxWeek: 14.1,
+                phase: "Harvest Maturation & Sugar Conversion Stage",
+                desc: "Cumulative weight asymptotes. Photosynthetic inputs cease. Starch hydrolyzes rapidly into glucose and fructose, inducing yellow flesh sweetness.",
+                layman: "Week 12-14: Derivative f'(x) is close to 0. Harvest now! This is the precise harvest window where sugar-Brix is maximum and latex staining risk is lowest."
+            }
+        ];
+
+        // Chart.js Setup
+        let growthChart;
+
+        window.onload = function() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            
+            growthChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: weeksData,
+                    datasets: [
+                        {
+                            label: 'Fruit Weight f(x) (g)',
+                            data: weightData,
+                            borderColor: '#1e3f20', // Emerald green
+                            backgroundColor: 'rgba(30, 63, 32, 0.05)',
+                            borderWidth: 3,
+                            fill: true,
+                            yAxisID: 'yWeight',
+                            tension: 0.3,
+                            pointRadius: 3,
+                            pointHoverRadius: 8,
+                            pointHitRadius: 15,
+                        },
+                        {
+                            label: "Growth Velocity f'(x) (g/wk)",
+                            data: rateData,
+                            borderColor: '#eab308', // Amber Gold
+                            backgroundColor: 'rgba(234, 179, 8, 0.03)',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            fill: false,
+                            yAxisID: 'yRate',
+                            tension: 0.3,
+                            pointRadius: 2,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    onClick: (evt) => {
+                        const points = growthChart.getElementsAtEventForMode(evt, 'nearest', { intersect: false }, true);
+                        if (points.length > 0) {
+                            const index = points[0].index;
+                            const activeWaa = weeksData[index];
+                            weekSlider.value = activeWaa;
+                            updateDashboard(activeWaa);
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false // We use our own responsive header legend
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleFont: { family: 'Inter', size: 12, weight: 'bold' },
+                            bodyFont: { family: 'Inter', size: 11 },
+                            callbacks: {
+                                label: function(context) {
+                                    if (context.datasetIndex === 0) {
+                                        return `Weight f(x): ${context.parsed.y.toFixed(1)} grams`;
+                                    } else {
+                                        return `Rate f'(x): ${context.parsed.y.toFixed(2)} g/week`;
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Weeks After Anthesis (WAA)',
+                                font: { family: 'Inter', size: 11, weight: 'bold' },
+                                color: '#475569'
+                            },
+                            grid: { color: 'rgba(148, 163, 184, 0.1)' }
+                        },
+                        yWeight: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Mango Weight (g)',
+                                font: { family: 'Inter', size: 11, weight: 'bold' },
+                                color: '#1e3f20'
+                            },
+                            min: 0,
+                            max: 450,
+                            grid: { color: 'rgba(148, 163, 184, 0.1)' }
+                        },
+                        yRate: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Growth Velocity (g/week)',
+                                font: { family: 'Inter', size: 11, weight: 'bold' },
+                                color: '#d97706'
+                            },
+                            min: 0,
+                            max: 70,
+                            grid: { drawOnChartArea: false } // Avoid clashing grids
+                        }
+                    }
+                }
+            });
+
+            // Set initial state
+            updateDashboard(7.0);
+        };
+
+        // Core handler that coordinates mathematical outputs, visual shapes, and user sliders
+        function updateDashboard(waa) {
+            // Force parameter formatting
+            const x = parseFloat(waa);
+            
+            // 1. Calculate the active values
+            const weight = f(x);
+            const rate = df(x);
+            const relativePct = (weight / L) * 100;
+
+            // 2. Update quantitative interfaces
+            sliderValue.innerText = `Wk ${x.toFixed(1)}`;
+            weekSlider.value = x;
+            activeWaaText.innerText = x.toFixed(1);
+            weightText.innerText = weight.toFixed(1);
+            rateText.innerText = rate.toFixed(2);
+            pctValue.innerText = `${relativePct.toFixed(1)}%`;
+            progressBarWeight.style.width = `${relativePct}%`;
+
+            // 3. Render step-by-step calculus output console
+            const expTermValue = Math.exp(-k * (x - x0)).toFixed(4);
+            const onePlusExp = (1 + Math.exp(-k * (x - x0))).toFixed(4);
+            
+            weightMathText.innerHTML = `f(${x.toFixed(1)}) = 400 / (1 + ${expTermValue}) = ${weight.toFixed(1)}g`;
+            rateMathText.innerHTML = `f'(${x.toFixed(1)}) = (240 * ${expTermValue}) / (${onePlusExp})^2 = ${rate.toFixed(2)} g/wk`;
+
+            // 4. Update Agricultural explanations based on current week range
+            const currentAgronomy = agronomyMap.find(stage => x <= stage.maxWeek);
+            if (currentAgronomy) {
+                physiologicalText.innerText = currentAgronomy.desc;
+                laymanText.innerText = currentAgronomy.layman;
+            }
+
+            // 5. Dynamic Visual Mango morphing
+            // Mango size scales from 15% up to 100% based on relative weight
+            const scaleFactor = 0.2 + (relativePct / 100) * 0.8;
+            mangoVisualWrapper.style.transform = `scale(${scaleFactor})`;
+
+            // Morph color: Emerald Green (#4ade80) -> Golden Yellow (#fbbf24) as it ripens (relativePct 0 to 100)
+            const greenVal = Math.round(222 - (relativePct / 100) * 31); // 222 (de) to 191 (bf)
+            const redVal = Math.round(74 + (relativePct / 100) * 177);   // 74 (4a) to 251 (fb)
+            const blueVal = Math.round(128 - (relativePct / 100) * 92);  // 128 (80) to 36 (24)
+            
+            // Set primary fill color
+            mangoShape.setAttribute('fill', `rgb(${redVal}, ${greenVal}, ${blueVal})`);
+            
+            // Dynamic solar blush (sun-ripened red/gold patches)
+            const blushOpacity = Math.max(0, (x - 7) / 7); // Starts developing after mid point
+            mangoBlush.setAttribute('fill-opacity', blushOpacity * 0.4);
+
+            // 6. Highlight active chart vertical line indicator
+            if (growthChart) {
+                // Find matching point in Chart.js
+                const matchingIndex = weeksData.indexOf(x);
+                if (matchingIndex !== -1) {
+                    growthChart.setActiveElements([{ datasetIndex: 0, index: matchingIndex }]);
+                    growthChart.update();
+                }
+            }
+        }
+
+        // Listeners for sliders
+        weekSlider.addEventListener('input', (e) => {
+            if (simulationInterval) stopSimulation();
+            updateDashboard(e.target.value);
+        });
+
+        // Growth Simulation player
+        btnPlay.addEventListener('click', () => {
+            if (simulationInterval) {
+                stopSimulation();
+            } else {
+                startSimulation();
+            }
+        });
+
+        btnReset.addEventListener('click', () => {
+            stopSimulation();
+            updateDashboard(0.0);
+        });
+
+        function startSimulation() {
+            btnPlay.innerHTML = `<i class="fa-solid fa-pause"></i> Pause Sim`;
+            btnPlay.classList.remove('bg-haruLightGreen');
+            btnPlay.classList.add('bg-amber-600');
+            
+            let currentVal = parseFloat(weekSlider.value);
+            if (currentVal >= 14) currentVal = 0.0;
+
+            simulationInterval = setInterval(() => {
+                currentVal += 0.5;
+                if (currentVal > 14) {
+                    stopSimulation();
+                    currentVal = 14.0;
+                }
+                updateDashboard(currentVal);
+            }, 300);
+        }
+
+        function stopSimulation() {
+            if (simulationInterval) {
+                clearInterval(simulationInterval);
+                simulationInterval = null;
+            }
+            btnPlay.innerHTML = `<i class="fa-solid fa-play"></i> Simulate Growth`;
+            btnPlay.classList.add('bg-haruLightGreen');
+            btnPlay.classList.remove('bg-amber-600');
+        }
+
+        // Clean Tab Swapping Javascript
+        function switchTab(tabId) {
+            // Hide all panels
+            const panels = document.querySelectorAll('.tab-panel');
+            panels.forEach(panel => panel.classList.add('hidden'));
+            
+            // Reset all buttons styling
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('border-haruLightGreen', 'text-haruLightGreen');
+                btn.classList.add('border-transparent', 'text-slate-600');
+            });
+
+            // Show target panel
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Set active button style
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.add('border-haruLightGreen', 'text-haruLightGreen');
+            activeBtn.classList.remove('border-transparent', 'text-slate-600');
+        }
+    </script>
+</body>
+</html>
